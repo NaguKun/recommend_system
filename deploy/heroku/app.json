@@ -1,0 +1,47 @@
+{
+  "name": "EduRecommender",
+  "description": "AI-Powered Course Recommendation System",
+  "repository": "https://github.com/yourusername/edurecommender",
+  "logo": "https://example.com/logo.png",
+  "keywords": [
+    "machine-learning",
+    "recommendation-system",
+    "fastapi",
+    "python",
+    "ai"
+  ],
+  "env": {
+    "CONTENT_WEIGHT": {
+      "description": "Weight for content-based filtering (0-1)",
+      "value": "0.3"
+    },
+    "COLLABORATIVE_WEIGHT": {
+      "description": "Weight for collaborative filtering (0-1)",
+      "value": "0.7"
+    },
+    "MIN_RATINGS_PER_USER": {
+      "description": "Minimum ratings required per user",
+      "value": "5"
+    },
+    "REDIS_URL": {
+      "description": "Redis URL for caching (will be auto-configured)",
+      "required": false
+    }
+  },
+  "formation": {
+    "web": {
+      "quantity": 1,
+      "size": "standard-1x"
+    }
+  },
+  "addons": [
+    "heroku-redis:hobby-dev",
+    "heroku-postgresql:hobby-dev"
+  ],
+  "buildpacks": [
+    {
+      "url": "heroku/python"
+    }
+  ],
+  "stack": "heroku-22"
+}

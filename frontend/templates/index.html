@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduRecommender - Personalized Course Recommendations</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">📚 EduRecommender</h1>
+                <p class="tagline">Discover Your Next Course with AI-Powered Recommendations</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- System Stats -->
+            <section class="stats-section" id="statsSection">
+                <div class="stat-card">
+                    <div class="stat-value" id="totalCourses">-</div>
+                    <div class="stat-label">Total Courses</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="totalUsers">-</div>
+                    <div class="stat-label">Active Users</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="totalRatings">-</div>
+                    <div class="stat-label">Total Ratings</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="avgRating">-</div>
+                    <div class="stat-label">Avg Rating</div>
+                </div>
+            </section>
+
+            <!-- User Selection -->
+            <section class="user-section">
+                <div class="section-header">
+                    <h2>Get Personalized Recommendations</h2>
+                    <p>Select a user or enter a user ID to get course recommendations</p>
+                </div>
+
+                <div class="user-selector">
+                    <div class="input-group">
+                        <label for="userIdInput">User ID:</label>
+                        <input
+                            type="number"
+                            id="userIdInput"
+                            placeholder="Enter user ID (e.g., 1)"
+                            min="1"
+                        >
+                    </div>
+
+                    <div class="input-group">
+                        <label for="topKInput">Number of Recommendations:</label>
+                        <input
+                            type="number"
+                            id="topKInput"
+                            value="10"
+                            min="1"
+                            max="20"
+                        >
+                    </div>
+
+                    <button class="btn btn-primary" id="getRecommendationsBtn">
+                        Get Recommendations
+                    </button>
+
+                    <button class="btn btn-secondary" id="randomUserBtn">
+                        Try Random User
+                    </button>
+                </div>
+
+                <!-- User Stats -->
+                <div class="user-stats" id="userStatsSection" style="display: none;">
+                    <h3>User Profile</h3>
+                    <div class="user-info">
+                        <span class="user-badge" id="userTypeBadge">-</span>
+                        <span id="userStatsText">-</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recommendations -->
+            <section class="recommendations-section" id="recommendationsSection" style="display: none;">
+                <div class="section-header">
+                    <h2>Your Recommended Courses</h2>
+                    <p id="recommendationsSubtitle">Based on your preferences and similar users</p>
+                </div>
+
+                <div class="recommendations-grid" id="recommendationsGrid">
+                    <!-- Recommendations will be inserted here -->
+                </div>
+            </section>
+
+            <!-- Loading Spinner -->
+            <div class="loading-spinner" id="loadingSpinner" style="display: none;">
+                <div class="spinner"></div>
+                <p>Loading recommendations...</p>
+            </div>
+
+            <!-- Error Message -->
+            <div class="error-message" id="errorMessage" style="display: none;">
+                <span class="error-icon">⚠️</span>
+                <span id="errorText">An error occurred</span>
+            </div>
+
+            <!-- Explore Section -->
+            <section class="explore-section">
+                <div class="section-header">
+                    <h2>Explore Courses</h2>
+                </div>
+
+                <div class="explore-filters">
+                    <select id="subjectFilter" class="filter-select">
+                        <option value="">All Subjects</option>
+                    </select>
+
+                    <select id="levelFilter" class="filter-select">
+                        <option value="">All Levels</option>
+                    </select>
+
+                    <button class="btn btn-secondary" id="browseCourses">
+                        Browse Courses
+                    </button>
+                </div>
+
+                <div class="courses-grid" id="coursesGrid">
+                    <!-- Courses will be inserted here -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Built with FastAPI + Hybrid Recommendation Engine (Content-Based + Collaborative Filtering)</p>
+            <p>ML Portfolio Project | <a href="/api/stats" target="_blank">API Stats</a></p>
+        </footer>
+    </div>
+
+    <!-- Course Detail Modal -->
+    <div class="modal" id="courseModal" style="display: none;">
+        <div class="modal-content">
+            <span class="modal-close" id="modalClose">&times;</span>
+            <div id="courseDetails">
+                <!-- Course details will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
